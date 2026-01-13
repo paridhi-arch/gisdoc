@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contractor Procurement Portal</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    .screen { display: none; }
+    .active { display: block; }
+    button { margin-top: 20px; }
+    textarea, input, select { width: 100%; margin-top: 5px; }
+  </style>
+</head>
+
+<body>
+
+<h1>Contractor Procurement Portal</h1>
+<p>Construction Material Procurement Workflow</p>
+
+<hr>
+
+<!-- SCREEN 1 -->
+<div class="screen active" id="screen1">
+  <h2>Screen 1: Package Received from Architect</h2>
+
+  <p><b>Architect Issued Package:</b></p>
+  <textarea rows="6" readonly>
+Material Package:
+• Material: Structural Steel
+• Quantity: 500 units
+• Specification: ASTM A36
+• Finish: Galvanized
+• Delivery Requirement: Within 30 days
+• Reference Drawings: A-201 to A-209
+  </textarea>
+
+  <p>
+    Contractor reviews scope, drawings, and specifications before procurement.
+  </p>
+
+  <button onclick="next(1)">Next</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="screen" id="screen2">
+  <h2>Screen 2: Contractor Review & Refinement</h2>
+
+  <label>Adjusted Quantity (incl. wastage):</label>
+  <input type="number" id="qty" placeholder="e.g. 525">
+
+  <label>Procurement Notes / Clarifications:</label>
+  <textarea id="refineNotes" rows="4" placeholder="Sequencing, substitutions, clarifications"></textarea>
+
+  <label>Package Breakdown:</label>
+  <select id="breakdown">
+    <option>Single Supplier</option>
+    <option>Split by Delivery Phase</option>
+    <option>Split by Fabrication & Supply</option>
+  </select>
+
+  <button onclick="back(2)">Back</button>
+  <button onclick="next(2)">Next</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div class="screen" id="screen3">
+  <h2>Screen 3: Request Quotes from Suppliers</h2>
+
+  <label>Select Supplier:</label>
+  <select id="supplier">
+    <option>Supplier A</option>
+    <option>Supplier B</option>
+    <option>Supplier C</option>
+  </select>
+
+  <button onclick="generateEmail()">Generate RFQ Email</button>
+
+  <textarea id="emailText" rows="8" placeholder="RFQ email will appear here"></textarea>
+
+  <p>
+    Contractor sends identical RFQs to multiple suppliers to ensure fair pricing.
+  </p>
+
+  <button onclick="back(3)">Back</button>
+  <button onclick="next(3)">Next</button>
+</div>
+
+<!-- SCREEN 4 -->
+<div class="screen" id="screen4">
+  <h2>Screen 4: Compare Quotes & Finalize Supplier</h2>
+
+  <table border="1" cellpadding="8">
+    <tr>
+      <th>Supplier</th>
+      <th>Quoted Price ($)</th>
+      <th>Delivery (Days)</th>
+      <th>Comments</th>
+    </tr>
+    <tr>
+      <td>Supplier A</td>
+      <td><input id="pA"></td>
+      <td><input id="dA"></td>
+      <td><input></td>
+    </tr>
+    <tr>
+      <td>Supplier B</td>
+      <td><input id="pB"></td>
+      <td><input id="dB"></td>
+      <td><input></td>
+    </tr>
+    <tr>
+      <td>Supplier C</td>
+      <td><input id="pC"></td>
+      <td><input id="dC"></td>
+      <td><input></td>
+    </tr>
+  </table>
+
+  <button onclick="finalize()">Finalize Supplier</button>
+
+  <p id="finalResult" style="font-weight:bold;"></p>
+
+  <button onclick="back(4)">Back</button>
+</div>
+
+<script>
+function next(n) {
+  document.getElementById("screen" + n).
